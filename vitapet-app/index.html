@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VitaPet — Grow Together</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#006c53',
+              'primary-light': '#00956f',
+              'primary-container': '#8eefcc',
+              'on-primary-container': '#003d2e',
+              'secondary': '#0e6781',
+              'secondary-container': '#baeaff',
+              'on-secondary-container': '#004558',
+              'surface': '#f4faf7',
+              'surface-low': '#e8f2ee',
+              'on-surface': '#1a2422',
+              'on-surface-variant': '#4d5856',
+              'outline': '#6e7977',
+            },
+            fontFamily: {
+              headline: ['Plus Jakarta Sans', 'sans-serif'],
+              body: ['Be Vietnam Pro', 'sans-serif'],
+            },
+          }
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

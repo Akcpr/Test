@@ -1,0 +1,214 @@
+/* ============================================================
+   VitaPet Design System — vitapet-theme.css
+   Import this in main.ts / main.js and in each page component
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap');
+
+/* ── Tokens ─────────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --vp-bg:           #F4F2EC;
+  --vp-surface:      #FAFAF7;
+  --vp-card:         #FFFFFF;
+  --vp-sidebar:      #FFFFFF;
+
+  /* Brand */
+  --vp-lime:         #C0F135;
+  --vp-lime-hover:   #AEDE20;
+  --vp-lime-light:   #EEFCB8;
+  --vp-lime-text:    #253D00;
+
+  /* Pet moods */
+  --vp-thriving-bg:  #EAFFC0;
+  --vp-thriving-ring:#7EC800;
+  --vp-good-bg:      #F0FAE0;
+  --vp-good-ring:    #A0D040;
+  --vp-neutral-bg:   #F5F5EE;
+  --vp-neutral-ring: #C8C8B8;
+  --vp-healing-bg:   #FFF4D6;
+  --vp-healing-ring: #E8A020;
+  --vp-sick-bg:      #FFE8E8;
+  --vp-sick-ring:    #D94040;
+
+  /* Semantics */
+  --vp-success:      #2D7A3F;
+  --vp-success-bg:   #E6F7EB;
+  --vp-warning:      #B87000;
+  --vp-warning-bg:   #FFF4D6;
+  --vp-danger:       #C02020;
+  --vp-danger-bg:    #FFE8E8;
+
+  /* Typography */
+  --vp-text:         #1C1C1A;
+  --vp-muted:        #6B6B66;
+  --vp-hint:         #A8A8A2;
+
+  /* Borders */
+  --vp-border:       #E4E0D4;
+  --vp-border-hover: #C8C4B8;
+
+  /* Shadows */
+  --vp-shadow-sm:    0 1px 4px rgba(0,0,0,0.06);
+  --vp-shadow-md:    0 4px 16px rgba(0,0,0,0.08);
+  --vp-shadow-lg:    0 8px 32px rgba(0,0,0,0.1);
+
+  /* Layout */
+  --vp-sidebar-w:    260px;
+  --vp-radius-sm:    8px;
+  --vp-radius-md:    12px;
+  --vp-radius-lg:    18px;
+  --vp-radius-xl:    24px;
+
+  /* Fonts */
+  --font-display:    'Nunito', sans-serif;
+  --font-body:       'Nunito Sans', sans-serif;
+}
+
+/* ── Reset ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--vp-bg);
+  color: var(--vp-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography ─────────────────────────────────────────── */
+.vp-display  { font-family: var(--font-display); font-size: 48px; font-weight: 900; line-height: 1.1; }
+.vp-h1       { font-family: var(--font-display); font-size: 36px; font-weight: 900; line-height: 1.15; }
+.vp-h2       { font-family: var(--font-display); font-size: 26px; font-weight: 800; line-height: 1.2; }
+.vp-h3       { font-family: var(--font-display); font-size: 18px; font-weight: 800; line-height: 1.3; }
+.vp-label    { font-family: var(--font-display); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vp-hint); }
+.vp-body     { font-family: var(--font-body); font-size: 15px; color: var(--vp-muted); line-height: 1.65; }
+.vp-small    { font-family: var(--font-body); font-size: 13px; color: var(--vp-muted); }
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.vp-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--font-display); font-weight: 800; font-size: 15px;
+  padding: 13px 28px; border-radius: var(--vp-radius-md);
+  border: none; cursor: pointer; transition: all 0.15s; text-decoration: none;
+}
+.vp-btn-primary {
+  background: var(--vp-lime); color: var(--vp-lime-text);
+}
+.vp-btn-primary:hover { background: var(--vp-lime-hover); transform: translateY(-1px); box-shadow: var(--vp-shadow-md); }
+.vp-btn-primary:active { transform: translateY(0); }
+.vp-btn-outline {
+  background: transparent; color: var(--vp-lime-text);
+  border: 2px solid var(--vp-lime);
+}
+.vp-btn-outline:hover { background: var(--vp-lime-light); }
+.vp-btn-ghost {
+  background: var(--vp-surface); color: var(--vp-text);
+  border: 1.5px solid var(--vp-border);
+}
+.vp-btn-ghost:hover { background: var(--vp-card); border-color: var(--vp-border-hover); }
+.vp-btn-lg { padding: 16px 36px; font-size: 17px; border-radius: var(--vp-radius-lg); }
+.vp-btn-sm { padding: 8px 16px; font-size: 13px; }
+.vp-btn-full { width: 100%; }
+
+/* ── Form elements ───────────────────────────────────────── */
+.vp-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 2px solid var(--vp-border);
+  border-radius: var(--vp-radius-md);
+  font-family: var(--font-body); font-size: 15px; font-weight: 600;
+  color: var(--vp-text); background: var(--vp-card);
+  transition: border 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+.vp-input:focus { border-color: var(--vp-lime); box-shadow: 0 0 0 4px rgba(192,241,53,0.2); }
+.vp-input::placeholder { color: var(--vp-hint); font-weight: 400; }
+.vp-label-text {
+  display: block;
+  font-family: var(--font-display); font-size: 12px; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--vp-muted); margin-bottom: 6px;
+}
+
+/* ── Cards ───────────────────────────────────────────────── */
+.vp-card {
+  background: var(--vp-card);
+  border: 1.5px solid var(--vp-border);
+  border-radius: var(--vp-radius-lg);
+  padding: 24px;
+  box-shadow: var(--vp-shadow-sm);
+}
+.vp-card-sm { padding: 16px; border-radius: var(--vp-radius-md); }
+
+/* ── Badges / Pills ─────────────────────────────────────── */
+.vp-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 20px;
+  font-family: var(--font-display); font-size: 12px; font-weight: 800;
+}
+.vp-pill-lime   { background: var(--vp-lime-light); color: var(--vp-lime-text); }
+.vp-pill-green  { background: var(--vp-success-bg); color: var(--vp-success); }
+.vp-pill-amber  { background: var(--vp-warning-bg); color: var(--vp-warning); }
+.vp-pill-red    { background: var(--vp-danger-bg); color: var(--vp-danger); }
+.vp-pill-gray   { background: #F0EEE8; color: var(--vp-muted); }
+
+/* ── Progress bars ───────────────────────────────────────── */
+.vp-progress-track {
+  height: 10px; background: var(--vp-surface);
+  border-radius: 5px; overflow: hidden;
+  border: 1.5px solid var(--vp-border);
+}
+.vp-progress-fill {
+  height: 100%; background: var(--vp-lime);
+  border-radius: 5px; transition: width 0.5s ease;
+}
+.vp-progress-fill.amber { background: var(--vp-warning); }
+.vp-progress-fill.red   { background: var(--vp-danger); }
+
+/* ── Pet Arena ───────────────────────────────────────────── */
+.vp-pet-arena {
+  border-radius: var(--vp-radius-xl);
+  padding: 32px 24px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  transition: background 0.5s;
+}
+.vp-pet-arena.thriving { background: var(--vp-thriving-bg); border: 2px solid var(--vp-thriving-ring); }
+.vp-pet-arena.good     { background: var(--vp-good-bg);     border: 2px solid var(--vp-good-ring); }
+.vp-pet-arena.neutral  { background: var(--vp-neutral-bg);  border: 2px solid var(--vp-neutral-ring); }
+.vp-pet-arena.healing  { background: var(--vp-healing-bg);  border: 2px solid var(--vp-healing-ring); }
+.vp-pet-arena.sick     { background: var(--vp-sick-bg);     border: 2px solid var(--vp-sick-ring); }
+
+.vp-pet-emoji {
+  font-size: 80px; line-height: 1;
+  filter: drop-shadow(0 6px 16px rgba(0,0,0,0.12));
+  cursor: pointer; transition: transform 0.15s;
+  user-select: none;
+}
+.vp-pet-emoji:hover { transform: scale(1.05); }
+.vp-pet-emoji:active { transform: scale(1.12) rotate(5deg); }
+
+/* ── Divider ─────────────────────────────────────────────── */
+.vp-divider { height: 1.5px; background: var(--vp-border); margin: 20px 0; }
+
+/* ── Disclaimer ─────────────────────────────────────────── */
+.vp-disclaimer {
+  padding: 12px 16px; border-radius: var(--vp-radius-md);
+  background: #F0EEE8; border: 1.5px solid var(--vp-border);
+  font-size: 12px; color: var(--vp-hint); line-height: 1.5; text-align: center;
+}
+
+/* ── Utilities ───────────────────────────────────────────── */
+.vp-gap-4  { gap: 4px; }
+.vp-gap-8  { gap: 8px; }
+.vp-gap-12 { gap: 12px; }
+.vp-gap-16 { gap: 16px; }
+.vp-gap-24 { gap: 24px; }
+.flex      { display: flex; }
+.flex-col  { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.grid-2    { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.grid-3    { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4    { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
